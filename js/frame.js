@@ -160,4 +160,39 @@
   window.dbbSetNowPlaying = function (text) {
     if (lcd) lcd.textContent = text || '-- NO DISC --';
   };
+
+  // WordArt titles: if the longest word is wider than the page (narrow
+  // phones, or a larger system font size), shrink the title until it fits
+  // rather than letting the word spill out or break mid-word.
+  function fitWordart() {
+    var titles = document.querySelectorAll('.dbb-wordart');
+    for (var i = 0; i < titles.length; i++) {
+      var el = titles[i];
+      el.style.fontSize = '';
+      var avail = el.clientWidth;
+      // A throwaway inline copy measures the widest single word.
+      var probe = document.createElement('span');
+      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:inherit;text-transform:inherit';
+      el.appendChild(probe);
+      var widest = 0;
+      var words = el.textContent.trim().split(/\s+/);
+      for (var w = 0; w < words.length; w++) {
+        probe.textContent = words[w];
+        widest = Math.max(widest, probe.getBoundingClientRect().width);
+      }
+      el.removeChild(probe);
+      if (avail && widest > avail) {
+        var size = parseFloat(getComputedStyle(el).fontSize);
+        el.style.fontSize = Math.floor(size * avail / widest * 0.97) + 'px';
+      }
+    }
+  }
+  fitWordart();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWordart);
+  window.addEventListener('load', fitWordart);
+  var fitTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(fitWordart, 100);
+  });
 })();
