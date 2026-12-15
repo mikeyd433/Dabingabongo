@@ -47,8 +47,7 @@
     public: [
       { href: '/', label: 'Home', icon: 'home' },
       { href: '/#tracks', label: 'Hot Tracks', icon: 'note' },
-      { href: '/#player', label: 'Player', icon: 'disk' },
-      { href: '/login.html', label: 'Confidential', icon: 'lock' }
+      { href: '/#player', label: 'Player', icon: 'disk' }
     ],
     tools: [
       { href: '/', label: 'Home', icon: 'home' },
