@@ -844,7 +844,7 @@ audio { display: block; width: 100%; }
 #search-results-view .song-item { background: var(--dbb-cream); border: 2px solid #333; margin-bottom: 6px; box-shadow: 3px 3px 0 #000; }
 #search-results-view .song-item.now-playing { background: var(--dbb-orange); }
 
-/* Keyboard shortcuts + confidential */
+/* Keyboard shortcuts */
 .home-extras { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 8px 0 0; }
 #shortcuts-panel { margin: 14px auto 0; max-width: 460px; }
 #shortcuts-panel ul { list-style: none; margin: 0; padding: 0; }
@@ -862,7 +862,6 @@ audio { display: block; width: 100%; }
   border-color: #fff #404040 #404040 #fff;
 }
 
-.confidential-btn { --btn-face: #cc0000; --btn-ink: #ffff00; --btn-hi: #ff9999; --btn-lo: #800000; font-family: var(--font-block); }
 
 /* Fullscreen visualizer */
 #fullscreen-vis-modal { position: fixed; inset: 0; z-index: 1000; background: #000; overflow: hidden; }
