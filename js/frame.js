@@ -51,7 +51,6 @@
     ],
     tools: [
       { href: '/', label: 'Home', icon: 'home' },
-      { href: '/login.html', label: 'All Tools', icon: 'lock' },
       { href: '/downloads.html', label: 'Downloads', icon: 'disk' },
       { href: '/convert.html', label: 'IVR Converter', icon: 'tool' },
       { href: '/adventure.html', label: 'Adventure Audio', icon: 'note' },
