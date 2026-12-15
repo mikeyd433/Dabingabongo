@@ -50,7 +50,7 @@
         .section-caret { display: inline-block; font-size: 12px; flex-shrink: 0; transition: transform 0.15s steps(2); }
         .section-block.collapsed > .section-header .section-caret { transform: rotate(-90deg); }
         .section-title { font-family: var(--font-block); font-size: var(--fs-0); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
-        .section-count { margin-left: auto; font-family: var(--font-readout); font-size: var(--fs-1); color: var(--box-soft); }
+        .section-count { margin-left: auto; white-space: nowrap; font-family: var(--font-readout); font-size: var(--fs-1); color: var(--box-soft); }
         .section-body { padding: 12px 0 0 16px; border-left: 4px solid #006600; margin-left: 8px; }
         .section-block.collapsed > .section-body { display: none; }
 
@@ -153,6 +153,11 @@
         .section-pick-top { padding: 4px 10px 2px; font-family: var(--font-block); font-size: var(--fs-0); color: #404040; }
 
         .group-input { width: 100%; }
+
+        @media (max-width: 760px) {
+            .section-body { padding-left: 8px; margin-left: 4px; border-left-width: 3px; }
+            .clip-entry { padding: 8px 10px; }
+        }
 
         #btn-edit { display: none; }
     </style>

@@ -48,7 +48,7 @@
       { href: '/', label: 'Home', icon: 'home' },
       { href: '/#tracks', label: 'Hot Tracks', icon: 'note' },
       { href: '/#player', label: 'Player', icon: 'disk' },
-      { href: '/login.html', label: 'Confidential', icon: 'lock' }
+      { href: '/login.html', label: 'Confidential', icon: 'lock', hideOnMobile: true }
     ],
     tools: [
       { href: '/', label: 'Home', icon: 'home' },
@@ -71,7 +71,8 @@
 
   var navHtml = links.map(function (l) {
     var cur = l.href === current ? ' aria-current="page"' : '';
-    return '<li><a class="dbb-nav-link" href="' + l.href + '"' + cur + '>' + icon(l.icon, 18) + '<span>' + l.label + '</span></a></li>';
+    var li = l.hideOnMobile ? '<li class="dbb-nav-hide-mobile">' : '<li>';
+    return li + '<a class="dbb-nav-link" href="' + l.href + '"' + cur + '>' + icon(l.icon, 18) + '<span>' + l.label + '</span></a></li>';
   }).join('');
 
   var address = 'http://dabingabongo.com' + (current === '/' ? '/' : current);
