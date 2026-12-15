@@ -3,200 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <title>DaBingaBongo - IVR Audio Converter</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
     <style>
-        .converter-container {
-            max-width: 700px;
-            margin: 30px auto;
-        }
-
-        h1 {
-            color: var(--accent-color);
-            text-align: center;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: clamp(20px, 4vw, 28px);
-            text-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
-        }
-
-        .info-box {
-            background-color: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 14px 16px;
-            margin-bottom: 24px;
-            font-size: 13px;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-
-        .info-box strong {
-            color: var(--accent-color);
-        }
-
         .drop-zone {
-            border: 2px dashed var(--accent-color);
-            border-radius: 8px;
-            padding: 40px 20px;
+            margin: 0 0 22px;
+            padding: 34px 20px;
             text-align: center;
-            cursor: pointer;
-            transition: background-color 0.2s;
-            background-color: var(--surface-color);
-            color: var(--text-secondary);
+            background: #000;
+            color: var(--box-ink);
+            border: 3px dashed #00ff00;
+            box-shadow: 4px 4px 0 #000;
         }
+        .drop-zone.drag-over { background: #0a2a0a; border-style: solid; border-color: #ff66ff; }
+        .drop-zone p { margin: 0 0 10px; font-size: var(--fs-2); }
+        .drop-zone .hint { font-size: var(--fs-0); color: var(--box-soft); margin-bottom: 16px; }
+        #file-input { display: none; }
 
-        .drop-zone.drag-over {
-            background-color: #1a2a1a;
-            color: var(--text-color);
-        }
-
-        .drop-zone p {
-            margin: 0 0 12px 0;
-            font-size: 16px;
-        }
-
-        .drop-zone .hint {
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-bottom: 16px;
-        }
-
-        #file-input {
-            display: none;
-        }
-
-        .browse-btn {
-            background-color: #006600;
-            color: var(--text-color);
-            border: 2px solid #008800;
-            border-radius: 4px;
-            padding: 8px 20px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: background-color 0.2s;
-        }
-
-        .browse-btn:hover {
-            background-color: #008800;
-        }
-
-        .file-list {
-            margin-top: 24px;
-        }
-
+        .file-list { list-style: none; margin: 0; padding: 0; }
         .file-entry {
-            background-color: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 12px 16px;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 10px; padding: 8px 12px;
+            background: var(--dbb-cream); color: #e6e6e6;
+            border: 2px solid #333;
+            box-shadow: 3px 3px 0 #000;
         }
-
-        .file-entry .file-name {
-            flex: 1;
-            font-size: 14px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .status {
-            font-size: 12px;
-            padding: 3px 8px;
-            border-radius: 3px;
-            font-weight: 500;
-            white-space: nowrap;
-        }
-
-        .status.pending  { color: var(--text-secondary); }
-        .status.processing { color: #ffaa00; }
-        .status.done     { color: var(--accent-color); }
-        .status.error    { color: #ff4444; }
-
-        .download-btn {
-            background-color: #006600;
-            color: var(--text-color);
-            border: 1px solid #008800;
-            border-radius: 4px;
-            padding: 5px 12px;
-            cursor: pointer;
-            font-size: 12px;
-            text-decoration: none;
-            white-space: nowrap;
-            transition: background-color 0.2s;
-        }
-
-        .download-btn:hover {
-            background-color: #008800;
-        }
-
-        .convert-all-btn {
-            display: block;
-            width: 100%;
-            padding: 12px;
-            background-color: #006600;
-            color: var(--text-color);
-            border: 2px solid #008800;
-            border-radius: 6px;
-            font-size: 16px;
-            cursor: pointer;
-            margin-top: 20px;
-            transition: background-color 0.2s;
-            box-sizing: border-box;
-        }
-
-        .convert-all-btn:hover:not(:disabled) {
-            background-color: #008800;
-        }
-
-        .convert-all-btn:disabled {
-            background-color: #333;
-            border-color: #444;
-            cursor: not-allowed;
-        }
-
-        .back-link {
-            display: inline-block;
-            color: var(--accent-color);
-            text-decoration: none;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-
-        .back-link:hover {
-            text-decoration: underline;
-        }
-
+        .file-entry .file-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .status { font-family: var(--font-readout); font-size: var(--fs-2); line-height: 1; white-space: nowrap; padding: 2px 6px; background: #000; }
+        .status.pending    { color: #b3b3b3; }
+        .status.processing { color: #00cc00; }
+        .status.done       { color: #66ff66; }
+        .status.error      { color: #ff6666; }
+        .download-btn { padding: 3px 10px; border-width: 2px; box-shadow: 2px 2px 0 #000; }
+        .convert-all-btn { width: 100%; margin-top: 14px; }
     </style>
 </head>
-<body>
-    <div class="converter-container">
-        <a href="/" class="back-link">← Back to DaBingaBongo</a>
+<body class="theme-tools" data-dbb-nav="tools" data-dbb-current="/convert.html">
+    <div class="dbb-content converter-container">
+        <h1 class="dbb-wordart has-bands dbb-wordart-sm">IVR Audio Converter</h1>
 
-        <h1>IVR Audio Converter</h1>
-
-        <div class="info-box">
-            Converts audio files to <strong>WAV · 8 kHz · Mono · 16-bit PCM</strong> — the standard format for
+        <p class="dbb-hint">
+            Converts audio files to <strong>WAV &middot; 8 kHz &middot; Mono &middot; 16-bit PCM</strong>, the standard format for
             phone IVR systems (Twilio, Asterisk, Amazon Connect, etc.).
             All processing happens in your browser; no files leave your machine.
-        </div>
+        </p>
 
         <div class="drop-zone" id="drop-zone">
             <p>Drag &amp; drop audio files here</p>
             <p class="hint">Supports WAV, MP3, FLAC, OGG, AAC, and more</p>
-            <button class="browse-btn" id="browse-btn">Browse Files</button>
+            <button class="dbb-btn" id="browse-btn">Browse Files</button>
             <input type="file" id="file-input" accept="audio/*" multiple>
         </div>
 
         <div class="file-list" id="file-list"></div>
 
-        <button class="convert-all-btn" id="convert-all-btn" style="display:none">Convert All</button>
+        <button class="dbb-btn dbb-btn-big convert-all-btn" id="convert-all-btn" style="display:none">Convert All</button>
     </div>
+    <script src="/js/frame.js"></script>
 
     <script>
         const dropZone       = document.getElementById('drop-zone');
@@ -258,7 +122,7 @@
             const entry = document.getElementById(`entry-${id}`);
             if (!entry) return;
             const a = document.createElement('a');
-            a.className = 'download-btn';
+            a.className = 'dbb-btn download-btn';
             a.href = URL.createObjectURL(blob);
             a.download = filename;
             a.textContent = 'Download';

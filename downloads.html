@@ -4,374 +4,149 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>DaBingaBongo — Downloads</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
+<meta name="theme-color" content="#0a0a0a" />
+<link rel="stylesheet" href="/style.css" />
 <style>
-  :root {
-    --bg: #0a0a0a;
-    --surface: #111;
-    --surface-2: #161616;
-    --surface-3: #1c1c1c;
-    --border: #222;
-    --border-strong: #2d2d2d;
-    --red: #cc0000;
-    --red-bright: #ff3333;
-    --green: #00cc00;
-    --green-dim: #008a00;
-    --green-soft: rgba(0, 200, 0, 0.12);
-    --text: #dddddd;
-    --text-mid: #aaaaaa;
-    --text-dim: #6f6f6f;
-    --mono: 'Courier Prime', 'Courier New', monospace;
-  }
+  body { --dbb-page-w: 1000px; }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .dl-title { margin-bottom: 6px; }
+  .subtitle { margin: 0 0 18px; text-align: center; color: var(--page-ink-soft); font-size: var(--fs-0); }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Roboto', sans-serif;
-    min-height: 100vh;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
+  /* Controls */
+  .controls { margin-bottom: 20px; }
+  .search-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .search-box { flex: 1 1 260px; }
+  .search-box svg { display: none; }
+  .sort-wrap { display: flex; align-items: center; gap: 8px; }
+  .sort-wrap label, .filter-label {
+    font-family: var(--font-block); font-size: var(--fs-0); font-weight: 700;
+    color: #00ff00; letter-spacing: 1px; text-transform: uppercase;
   }
-
-  .wrap {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 28px 20px 80px;
-  }
-
-  /* ── Header ── */
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 4px;
-  }
-
-  .stamp {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--red);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    border: 1px solid var(--red);
-    padding: 3px 10px;
-    border-radius: 2px;
-    opacity: 0.75;
-  }
-
-  .back-link {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-dim);
-    text-decoration: none;
-    letter-spacing: 0.06em;
-  }
-  .back-link:hover { color: var(--green); }
-
-  h1 {
-    font-size: clamp(26px, 5vw, 38px);
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    margin: 18px 0 4px;
-  }
-  h1 .blink { color: var(--green); }
-
-  .subtitle {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--text-dim);
-    letter-spacing: 0.08em;
-    margin-bottom: 24px;
-  }
-
-  /* ── Controls ── */
-  .controls {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 22px;
-  }
-
-  .search-row {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .search-box {
-    position: relative;
-    flex: 1 1 260px;
-  }
-  .search-box svg {
-    position: absolute;
-    left: 12px; top: 50%;
-    transform: translateY(-50%);
-    width: 15px; height: 15px;
-    stroke: var(--text-dim);
-    pointer-events: none;
-  }
-  .search-box input {
-    width: 100%;
-    background: var(--surface-3);
-    border: 1px solid var(--border-strong);
-    border-radius: 7px;
-    color: var(--text);
-    font-size: 14px;
-    padding: 11px 12px 11px 34px;
-    outline: none;
-    font-family: inherit;
-  }
-  .search-box input:focus { border-color: var(--green-dim); }
-  .search-box input::placeholder { color: var(--text-dim); }
-
-  .sort-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .sort-wrap label {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-dim);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  select {
-    background: var(--surface-3);
-    border: 1px solid var(--border-strong);
-    border-radius: 7px;
-    color: var(--text);
-    font-size: 13px;
-    padding: 10px 12px;
-    outline: none;
-    font-family: inherit;
-    cursor: pointer;
-  }
-  select:focus { border-color: var(--green-dim); }
-
-  .filters { margin-top: 14px; }
-  .filter-group { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .filters { margin-top: 12px; }
+  .filter-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
   .filter-group:first-child { margin-top: 0; }
-  .filter-label {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--text-dim);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    min-width: 62px;
-  }
+  .filter-label { min-width: 90px; }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; }
   .chip {
-    background: transparent;
-    border: 1px solid var(--border-strong);
-    color: var(--text-mid);
-    border-radius: 999px;
-    padding: 5px 13px;
-    font-size: 12px;
-    font-family: inherit;
-    cursor: pointer;
-    transition: border-color .15s, color .15s, background .15s;
+    padding: 1px 10px;
+    background: #c0c0c0; color: #000;
+    font-size: var(--fs-0);
+    border: 2px solid; border-color: #fff #404040 #404040 #fff;
+    box-shadow: 2px 2px 0 #000;
   }
-  .chip:hover { color: var(--text); border-color: #3a3a3a; }
   .chip[aria-pressed="true"] {
-    background: var(--green-soft);
-    border-color: var(--green-dim);
-    color: var(--green);
+    background: #00ff00;
+    border-color: #006600 #99ff99 #99ff99 #006600;
+    box-shadow: none; transform: translate(2px, 2px);
   }
 
-  .count {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-dim);
-    letter-spacing: 0.06em;
-    margin: 0 2px 12px;
-  }
+  .count { margin: 0 2px 12px; font-family: var(--font-readout); font-size: var(--fs-2); color: #66ff66; }
 
-  /* ── Cards ── */
-  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-  @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } }
+  /* Cards */
+  .grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
 
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 0 0 14px;
+    background: var(--dbb-cream); color: #e6e6e6;
+    border: 2px solid #333;
+    box-shadow: 5px 5px 0 #000;
   }
-  .card.featured { border-color: var(--green-dim); }
-  .card.template {
-    border-style: dashed;
-    border-color: #3a3a3a;
-    background: var(--surface-2);
-  }
+  .card > * { margin-left: 14px; margin-right: 14px; }
+  .card.featured { box-shadow: 5px 5px 0 #003300; outline: 3px solid #00ff00; outline-offset: -1px; }
+  .card.template { background: #141414; border-style: dashed; border-color: #444; }
 
-  .card-head { display: flex; gap: 13px; align-items: flex-start; }
+  .card-head {
+    display: flex; gap: 12px; align-items: center;
+    margin: 0; padding: 8px 12px;
+    background: #000; color: #fff;
+    border-bottom: 2px solid #333;
+  }
   .icon {
-    width: 46px; height: 46px;
-    flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; flex-shrink: 0;
+    display: grid; place-items: center;
     font-size: 24px;
-    background: var(--surface-3);
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
+    background: #c0c0c0;
+    border: 2px solid; border-color: #fff #404040 #404040 #fff;
   }
   .head-text { min-width: 0; flex: 1; }
-  .name-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
-  .name { font-size: 17px; font-weight: 600; color: #fff; }
-  .version {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--green);
-    background: var(--green-soft);
-    border: 1px solid var(--green-dim);
-    border-radius: 5px;
-    padding: 1px 7px;
-  }
-  .badge {
-    font-family: var(--mono);
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 2px 7px;
-    border-radius: 4px;
-    border: 1px solid;
-  }
-  .badge.feat { color: var(--green); border-color: var(--green-dim); }
-  .badge.tmpl { color: var(--red-bright); border-color: var(--red); }
-  .tagline { font-size: 13px; color: var(--text-mid); margin-top: 2px; }
+  .name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .name { font-family: var(--font-block); font-size: var(--fs-1); font-weight: 700; color: #00ff00; }
+  .version { padding: 0 6px; background: #0b2a0b; color: #66ff66; font-family: var(--font-readout); font-size: var(--fs-1); line-height: 1.2; border: 1px solid #001a00; }
+  .badge { padding: 0 6px; font-family: var(--font-block); font-size: 12px; line-height: 1.6; border: 2px solid #000; transform: rotate(-3deg); }
+  .badge.feat { background: #00ff00; color: #000; }
+  .badge.tmpl { background: #cc0000; color: #00ff00; }
+  .tagline { margin-top: 2px; font-size: var(--fs-0); color: #ccffcc; }
 
-  .desc { font-size: 13.5px; color: var(--text-mid); }
+  .desc { font-size: var(--fs-0); }
 
-  .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .pill {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    color: var(--text-dim);
-    border: 1px solid var(--border-strong);
-    border-radius: 5px;
-    padding: 2px 8px;
-  }
-  .pill.cat { color: var(--text-mid); }
-  .updated { font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); margin-left: auto; }
+  .meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .pill { padding: 0 6px; background: #0a0a0a; color: #aaa; font-family: var(--font-readout); font-size: var(--fs-1); line-height: 1.2; border: 1px solid #444; }
+  .pill.cat { background: #000; color: #00ff00; border-color: #000; }
+  .updated { margin-left: auto; font-family: var(--font-readout); font-size: var(--fs-1); color: #888888; }
 
-  .dl-row { display: flex; gap: 9px; flex-wrap: wrap; }
+  .dl-row { display: flex; gap: 10px; flex-wrap: wrap; }
   .dl-btn {
     display: inline-flex; align-items: center; gap: 8px;
-    background: var(--green-soft);
-    border: 1px solid var(--green-dim);
-    color: var(--green);
-    border-radius: 8px;
-    padding: 9px 14px;
-    font-size: 13px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: background .15s;
+    padding: 5px 12px;
+    background: var(--btn-face); color: var(--btn-ink);
+    font-size: var(--fs-0); font-weight: 600; text-decoration: none;
+    border: 3px solid; border-color: var(--btn-hi) var(--btn-lo) var(--btn-lo) var(--btn-hi);
+    box-shadow: 3px 3px 0 #000;
   }
-  .dl-btn:hover { background: rgba(0, 200, 0, 0.2); }
-  .dl-btn .sz { font-family: var(--mono); font-size: 10.5px; color: var(--green-dim); }
+  .dl-btn:hover { filter: brightness(1.08); }
+  .dl-btn:active { border-color: var(--btn-lo) var(--btn-hi) var(--btn-hi) var(--btn-lo); box-shadow: none; transform: translate(3px, 3px); }
+  .dl-btn .sz { font-family: var(--font-readout); font-size: var(--fs-1); color: #003300; }
   .dl-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
 
   .links-row { display: flex; gap: 14px; flex-wrap: wrap; }
-  .ext-link {
-    font-size: 12.5px;
-    color: var(--text-mid);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--text-dim);
-  }
-  .ext-link:hover { color: var(--green); border-color: var(--green); }
+  .ext-link { color: #00ff00; font-size: var(--fs-0); text-underline-offset: 3px; }
+  .ext-link:hover { background: var(--dbb-gold); color: #000; }
 
   .cl-toggle {
-    background: none; border: none;
-    color: var(--text-dim);
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    cursor: pointer;
-    padding: 4px 0;
-    display: inline-flex; align-items: center; gap: 6px;
     align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 0; background: none; border: 0;
+    color: #00ff00; font-size: var(--fs-0); text-decoration: underline; text-underline-offset: 3px;
   }
-  .cl-toggle:hover { color: var(--green); }
-  .cl-toggle .caret { transition: transform .15s; }
+  .cl-toggle .caret { display: inline-block; transition: transform .15s steps(2); }
   .cl-toggle[aria-expanded="true"] .caret { transform: rotate(90deg); }
 
-  .changelog {
-    border-top: 1px solid var(--border);
-    padding-top: 12px;
-    display: none;
-    flex-direction: column;
-    gap: 12px;
-  }
+  .changelog { display: none; flex-direction: column; gap: 10px; padding-top: 10px; border-top: 3px double #444; }
   .changelog.open { display: flex; }
-  .cl-ver { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
-  .cl-ver .v { font-family: var(--mono); font-size: 12px; color: var(--green); font-weight: 700; }
-  .cl-ver .d { font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); }
-  .changelog ul { margin: 0; padding-left: 18px; }
-  .changelog li { font-size: 12.5px; color: var(--text-mid); margin: 2px 0; }
+  .cl-ver { display: flex; align-items: baseline; gap: 10px; margin-bottom: 2px; }
+  .cl-ver .v { font-family: var(--font-block); font-weight: 700; font-size: var(--fs-0); color: #00ff00; }
+  .cl-ver .d { font-family: var(--font-readout); font-size: var(--fs-1); color: #888888; }
+  .changelog ul { margin: 0; padding-left: 20px; }
+  .changelog li { font-size: var(--fs-0); margin: 2px 0; }
 
-  .tmpl-note {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-dim);
-    background: var(--surface-3);
-    border: 1px dashed var(--border-strong);
-    border-radius: 7px;
-    padding: 8px 11px;
-  }
+  .tmpl-note { padding: 6px 10px; background: #0a0a0a; color: #aaa; font-family: var(--font-readout); font-size: var(--fs-1); line-height: 1.2; border: 2px dashed #444; }
 
-  /* ── Empty state ── */
-  .empty {
-    text-align: center;
-    padding: 60px 20px;
-    color: var(--text-dim);
-  }
-  .empty .big { font-size: 34px; margin-bottom: 10px; opacity: .5; }
-  .empty p { font-family: var(--mono); font-size: 12px; letter-spacing: 0.05em; }
+  .empty { padding: 40px 16px; text-align: center; background: #000; color: var(--box-soft); border: 2px dashed #006600; }
+  .empty .big { font-size: 34px; margin-bottom: 8px; }
+  .empty p { margin: 0; }
 
-  /* ── Template section ── */
-  .tmpl-section { margin-top: 40px; }
-  .tmpl-heading {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-dim);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    border-top: 1px dashed var(--border-strong);
-    padding-top: 20px;
-    margin-bottom: 14px;
-  }
+  .tmpl-section { margin-top: 34px; }
+  .tmpl-heading { margin-bottom: 14px; }
 
-  .loading { font-family: var(--mono); font-size: 12px; color: var(--text-dim); padding: 40px 4px; }
+  .loading { padding: 30px 4px; font-family: var(--font-readout); font-size: var(--fs-2); color: #66ff66; }
 </style>
 </head>
-<body>
-  <div class="wrap">
-    <div class="topbar">
-      <span class="stamp">Restricted Access</span>
-      <a href="/login.html" class="back-link">← back to tools</a>
-    </div>
+<body class="theme-tools" data-dbb-nav="tools" data-dbb-current="/downloads.html">
+  <div class="dbb-content wrap">
+    <h1 class="dbb-wordart has-bands dl-title">Downloads<span class="dbb-blink">_</span></h1>
+    <p class="subtitle">Latest builds of everything I'm shipping, always the current version.</p>
 
-    <h1>Downloads<span class="blink">_</span></h1>
-    <p class="subtitle">Latest builds of everything I'm shipping — always the current version.</p>
-
-    <div class="controls">
+    <div class="dbb-box controls">
       <div class="search-row">
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input id="search" type="search" placeholder="Search apps, tags, platforms…" aria-label="Search downloads" autocomplete="off" />
+          <input id="search" class="dbb-field" type="search" placeholder="Search apps, tags, platforms..." aria-label="Search downloads" autocomplete="off" />
         </div>
         <div class="sort-wrap">
           <label for="sort">Sort</label>
-          <select id="sort" aria-label="Sort downloads">
+          <select id="sort" class="dbb-field" aria-label="Sort downloads">
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>
             <option value="name-asc">Name (A–Z)</option>
@@ -390,10 +165,11 @@
     </div>
 
     <section class="tmpl-section" id="tmpl-section" hidden>
-      <div class="tmpl-heading">＋ Add an app — copy this entry in downloads.json</div>
+      <h2 class="dbb-section-title tmpl-heading">+ ADD AN APP: copy this entry in downloads.json</h2>
       <div class="grid" id="tmpl-grid"></div>
     </section>
   </div>
+  <script src="/js/frame.js"></script>
 
   <script>
     // ── Soft gate (matches the other internal tools) ──

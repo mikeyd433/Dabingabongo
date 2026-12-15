@@ -9,6 +9,8 @@ cp index.html convert.html adventure.html login.html downloads.html style.css so
 [ -d songs ]      && cp -r songs      dist/
 [ -d adventure ]  && cp -r adventure  dist/
 [ -d touchsynth ] && cp -r touchsynth dist/
+[ -d fonts ]      && cp -r fonts      dist/
+[ -d js ]         && cp -r js         dist/
 
 echo "==> Building React brainstorm app..."
 cd brainstorm
