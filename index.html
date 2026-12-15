@@ -3,82 +3,97 @@
     <head>
         <meta charset="UTF-8">
         <title>DaBingaBongo - Underground Music Streaming</title>
-        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="style.css">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#160800">
+        <link rel="preload" href="/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="/fonts/silkscreen-700.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="/style.css">
     </head>
-    <body>
-        <div class="banner-container">
-            <img id="banner-image" class="banner-image" alt="Banner Image">
-        </div>
-
-        <marquee>Welcome to DaBingaBongo - The most exclusive music streaming site on the web!</marquee>
-
-        <div class="search-container">
-            <input type="text" id="search-input" placeholder="Search for songs...">
-            <button id="search-button">🔍 Search</button>
-        </div>
-
-        <div class="song-list">
-            <h3>🔥 Hot Tracks 🔥</h3>
-            <div id="loading-message">Loading songs...</div>
-            <div id="album-view"></div>
-            <div id="search-results-view" class="hidden"></div>
-        </div>
-
-        <div class="player-container">
-            <div class="player-controls">
-                <button id="prev-btn" title="Previous Track">⏮</button>
-                <button id="play-pause-btn" title="Play/Pause">▶</button>
-                <button id="next-btn" title="Next Track">⏭</button>
+    <body class="theme-home" data-dbb-nav="public" data-dbb-current="/">
+        <div class="dbb-content">
+            <div class="home-banner">
+                <img id="banner-image" alt="DaBingaBongo banner">
             </div>
-            
-            <!-- Visualization Canvas -->
-            <div class="visualization-container">
-                <canvas id="visualization" width="500" height="100"></canvas>
-            </div>
-            
-            <audio id="audio-player" controls>
-                Your browser does not support the audio element.
-            </audio>
-            <div id="now-playing-info"></div>
-            
-            <!-- Visualization Type Selector -->
-            <div class="vis-controls">
-                <label for="vis-type">Visualization:</label>
-                <select id="vis-type">
-                    <option value="bars">Bars</option>
-                    <option value="wave">Wave</option>
-                    <option value="circle">Circle</option>
-                </select>
-                <button id="toggle-fullscreen-vis">Fullscreen</button>
-            </div>
-        </div>
 
-        <div class="keyboard-shortcuts">
-            <button id="shortcuts-toggle">Keyboard Shortcuts</button>
-            <div id="shortcuts-panel" class="hidden">
-                <h4>Keyboard Controls</h4>
-                <ul>
-                    <li><kbd>Space</kbd> - Play/Pause</li>
-                    <li><kbd>←</kbd> - Previous Track</li>
-                    <li><kbd>→</kbd> - Next Track</li>
-                    <li><kbd>↑</kbd> - Volume Up</li>
-                    <li><kbd>↓</kbd> - Volume Down</li>
-                    <li><kbd>M</kbd> - Mute/Unmute</li>
-                    <li><kbd>/</kbd> - Focus Search</li>
-                    <li><kbd>V</kbd> - Change Visualization</li>
-                    <li><kbd>F</kbd> - Toggle Fullscreen Visualization</li>
-                    <li><kbd>Esc</kbd> - Close Shortcuts/Exit Fullscreen</li>
-                </ul>
+            <h1 class="dbb-wordart has-bands home-title">DaBingaBongo</h1>
+            <p class="home-tagline">Underground Music Streaming <span class="dbb-blink">&#9733;</span> Est. on the World Wide Web</p>
+
+            <marquee class="home-marquee" scrollamount="4">Welcome to DaBingaBongo - The most exclusive music streaming site on the web! &#9835; &#9835; &#9835;</marquee>
+
+            <div class="search-container">
+                <label class="dbb-sr" for="search-input">Search for songs</label>
+                <input type="text" id="search-input" class="dbb-field" placeholder="Search for songs...">
+                <button id="search-button" class="dbb-btn">Search</button>
+            </div>
+
+            <section class="player-container" id="player" aria-label="Music player">
+                <div class="player-head"><span>DBB STEREO</span><span>&#9835; HI-FI</span></div>
+                <div id="now-playing-info"></div>
+
+                <div class="visualization-container">
+                    <canvas id="visualization" width="500" height="100"></canvas>
+                </div>
+
+                <div class="player-controls">
+                    <button id="prev-btn" class="dbb-btn" title="Previous Track" aria-label="Previous track">&#9198;</button>
+                    <button id="play-pause-btn" class="dbb-btn" title="Play/Pause" aria-label="Play or pause">&#9654;</button>
+                    <button id="next-btn" class="dbb-btn" title="Next Track" aria-label="Next track">&#9197;</button>
+                </div>
+
+                <audio id="audio-player" controls>
+                    Your browser does not support the audio element.
+                </audio>
+
+                <div class="vis-controls">
+                    <label for="vis-type">Visualization:</label>
+                    <select id="vis-type" class="dbb-field">
+                        <option value="bars">Bars</option>
+                        <option value="wave">Wave</option>
+                        <option value="circle">Circle</option>
+                    </select>
+                    <button id="toggle-fullscreen-vis" class="dbb-btn dbb-btn-small">Fullscreen</button>
+                </div>
+            </section>
+
+            <section class="song-list" id="tracks">
+                <h2 class="dbb-section-title">HOT TRACKS</h2>
+                <div id="loading-message">Loading songs...</div>
+                <div id="album-view"></div>
+                <div id="search-results-view" class="hidden"></div>
+            </section>
+
+            <hr class="dbb-rule">
+
+            <div class="home-extras">
+                <button id="shortcuts-toggle" class="dbb-btn dbb-btn-grey">Keyboard Shortcuts</button>
+                <a href="/login.html" class="dbb-btn confidential-btn">CONFIDENTIAL: DO NOT ENTER</a>
+            </div>
+
+            <div id="shortcuts-panel" class="dbb-window hidden">
+                <div class="dbb-window-bar"><h2 class="dbb-window-title">Keyboard Controls</h2></div>
+                <div class="dbb-window-body">
+                    <ul>
+                        <li><kbd>Space</kbd> Play/Pause</li>
+                        <li><kbd>&larr;</kbd> Previous Track</li>
+                        <li><kbd>&rarr;</kbd> Next Track</li>
+                        <li><kbd>&uarr;</kbd> Volume Up</li>
+                        <li><kbd>&darr;</kbd> Volume Down</li>
+                        <li><kbd>M</kbd> Mute/Unmute</li>
+                        <li><kbd>/</kbd> Focus Search</li>
+                        <li><kbd>V</kbd> Change Visualization</li>
+                        <li><kbd>F</kbd> Toggle Fullscreen Visualization</li>
+                        <li><kbd>Esc</kbd> Close Shortcuts/Exit Fullscreen</li>
+                    </ul>
+                </div>
             </div>
         </div>
+        <script src="/js/frame.js"></script>
 
         <!-- Fullscreen visualization modal -->
         <div id="fullscreen-vis-modal" class="hidden">
             <div class="fullscreen-vis-controls">
-                <button id="close-fullscreen-vis">Close</button>
-                <select id="full-vis-type">
+                <button id="close-fullscreen-vis" class="dbb-btn">Close</button>
+                <select id="full-vis-type" class="dbb-field" aria-label="Visualization">
                     <option value="bars">Bars</option>
                     <option value="wave">Wave</option>
                     <option value="circle">Circle</option>
@@ -176,7 +191,7 @@
                         let x = 0;
                         for (let i = 0; i < bufferLength; i++) {
                             const barHeight = dataArray[i] / 255 * height;
-                            const hue = i / bufferLength * 120 + 120;
+                            const hue = 50 - i / bufferLength * 50;
                             ctx.fillStyle = `hsl(${hue}, 100%, 50%)`;
                             ctx.fillRect(x, height - barHeight, barWidth, barHeight);
                             x += barWidth + 1;
@@ -184,7 +199,7 @@
                     } else if (type === 'wave') {
                         analyser.getByteTimeDomainData(dataArray);
                         ctx.lineWidth = 2;
-                        ctx.strokeStyle = '#00ff00';
+                        ctx.strokeStyle = '#ffcc00';
                         ctx.beginPath();
                         const sliceWidth = width / bufferLength;
                         let x = 0;
@@ -202,7 +217,7 @@
                         const radius = Math.min(width, height) / 4;
                         for (let i = 0; i < bufferLength; i++) {
                             const amplitude = dataArray[i] / 255;
-                            const hue = i / bufferLength * 360;
+                            const hue = 20 + i / bufferLength * 170;
                             ctx.beginPath();
                             const radians = (i / bufferLength) * Math.PI * 2;
                             const circleRadius = radius + amplitude * radius;
@@ -431,6 +446,7 @@
                     if (btn) btn.textContent = '⏸';
                     currentlyPlayingEl = songEl;
                     nowPlayingInfo.textContent = `Now Playing: ${track.name}`;
+                    if (window.dbbSetNowPlaying) window.dbbSetNowPlaying(track.name);
                     playPauseBtn.textContent = '⏸';
                 }
 
@@ -603,6 +619,7 @@
                             if (btn) btn.textContent = '▶';
                         });
                         nowPlayingInfo.textContent = '';
+                        if (window.dbbSetNowPlaying) window.dbbSetNowPlaying('');
                         playPauseBtn.textContent = '▶';
                         currentlyPlayingEl = null;
                         currentPlayableIndex = -1;
@@ -641,10 +658,5 @@
             });
         </script>
 
-        <div class="confidential-section">
-            <a href="/login.html" class="confidential-btn">
-                🔒 CONFIDENTIAL: DO NOT ENTER
-            </a>
-        </div>
     </body>
 </html>
