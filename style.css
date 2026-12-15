@@ -898,7 +898,6 @@ audio { display: block; width: 100%; }
   .dbb-sidebar { position: static; max-height: none; padding: 0; border: 0; overflow: visible; display: block; }
   .dbb-nav { display: none; padding: 10px; background: var(--dbb-ink-2); border-bottom: 2px solid var(--dbb-black); }
   .dbb-nav.is-open { display: block; }
-  .dbb-nav-hide-mobile { display: none; }
   .dbb-sidebar .dbb-lcd { display: none; }
   .dbb-statusbar { display: none; }
 
