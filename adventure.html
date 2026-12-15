@@ -5,7 +5,7 @@
     <title>DaBingaBongo - Adventure Audio</title>
     <link rel="stylesheet" href="/style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#160800">
+    <meta name="theme-color" content="#0a0a0a">
     <style>
         body.editing .dbb-viewport { padding-bottom: 90px; }
 
@@ -41,17 +41,17 @@
         .section-header {
             display: flex; align-items: center; gap: 10px;
             padding: 6px 10px;
-            background: #000; color: #00ffff;
-            border: 2px solid #007a7a;
-            box-shadow: 3px 3px 0 #0000ff;
+            background: #000; color: #00ff00;
+            border: 2px solid #006600;
+            box-shadow: 3px 3px 0 #003300;
             user-select: none;
         }
-        .section-header:hover { background: #002a2a; }
+        .section-header:hover { background: #0a2a0a; }
         .section-caret { display: inline-block; font-size: 12px; flex-shrink: 0; transition: transform 0.15s steps(2); }
         .section-block.collapsed > .section-header .section-caret { transform: rotate(-90deg); }
         .section-title { font-family: var(--font-block); font-size: var(--fs-0); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
         .section-count { margin-left: auto; font-family: var(--font-readout); font-size: var(--fs-1); color: var(--box-soft); }
-        .section-body { padding: 12px 0 0 16px; border-left: 4px solid #007a7a; margin-left: 8px; }
+        .section-body { padding: 12px 0 0 16px; border-left: 4px solid #006600; margin-left: 8px; }
         .section-block.collapsed > .section-body { display: none; }
 
         .section-checkbox, .clip-checkbox { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--dbb-orange); display: none; }
@@ -61,32 +61,32 @@
         /* Clips */
         .clip-entry {
             margin-bottom: 12px; padding: 10px 12px;
-            background: var(--dbb-cream); color: #000;
-            border: 2px solid #000;
+            background: var(--dbb-cream); color: #e6e6e6;
+            border: 2px solid #333;
             box-shadow: 3px 3px 0 #000;
         }
-        .clip-entry.selected { background: #ffe0b3; outline: 3px solid var(--dbb-orange); outline-offset: -1px; }
+        .clip-entry.selected { background: #0a2a0a; outline: 3px solid var(--dbb-orange); outline-offset: -1px; }
         .clip-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .clip-name { flex: 1; min-width: 160px; font-weight: 700; }
         .clip-scene {
             padding: 0 6px;
-            background: #000; color: #00ffff;
+            background: #000; color: #00ff00;
             font-family: var(--font-readout); font-size: var(--fs-1);
             white-space: nowrap;
         }
         .clip-url {
             margin-top: 6px;
             font-family: var(--font-readout); font-size: var(--fs-1); line-height: 1.1;
-            color: #404040; word-break: break-all;
+            color: #888; word-break: break-all;
         }
         .clip-audio { margin-top: 8px; width: 100%; }
 
         .empty-state {
             padding: 30px 16px; text-align: center;
             background: #000; color: var(--box-soft);
-            border: 2px dashed #007a7a;
+            border: 2px dashed #006600;
         }
-        .empty-state strong { display: block; margin-bottom: 8px; color: #00ffff; }
+        .empty-state strong { display: block; margin-bottom: 8px; color: #00ff00; }
 
         /* Action bar: a bottom taskbar */
         .action-bar {
@@ -146,7 +146,7 @@
         #section-list { margin: 10px; padding: 4px 0; background: #fff; border: 2px solid; border-color: #808080 #fff #fff #808080; }
         .section-pick-btn {
             display: block; width: 100%; padding: 5px 10px;
-            text-align: left; background: none; border: 0; color: #0000cc;
+            text-align: left; background: none; border: 0; color: #006600;
             font-size: var(--fs-1); text-decoration: underline; text-underline-offset: 3px;
         }
         .section-pick-btn:hover { background: var(--dbb-orange); color: #fff; text-decoration: none; }

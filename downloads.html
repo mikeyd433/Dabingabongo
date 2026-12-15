@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>DaBingaBongo — Downloads</title>
-<meta name="theme-color" content="#160800" />
+<meta name="theme-color" content="#0a0a0a" />
 <link rel="stylesheet" href="/style.css" />
 <style>
   body { --dbb-page-w: 1000px; }
@@ -20,7 +20,7 @@
   .sort-wrap { display: flex; align-items: center; gap: 8px; }
   .sort-wrap label, .filter-label {
     font-family: var(--font-block); font-size: var(--fs-0); font-weight: 700;
-    color: #00ffff; letter-spacing: 1px; text-transform: uppercase;
+    color: #00ff00; letter-spacing: 1px; text-transform: uppercase;
   }
   .filters { margin-top: 12px; }
   .filter-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
@@ -35,12 +35,12 @@
     box-shadow: 2px 2px 0 #000;
   }
   .chip[aria-pressed="true"] {
-    background: #00ffff;
-    border-color: #007a7a #ccffff #ccffff #007a7a;
+    background: #00ff00;
+    border-color: #006600 #99ff99 #99ff99 #006600;
     box-shadow: none; transform: translate(2px, 2px);
   }
 
-  .count { margin: 0 2px 12px; font-family: var(--font-readout); font-size: var(--fs-2); color: #66ffff; }
+  .count { margin: 0 2px 12px; font-family: var(--font-readout); font-size: var(--fs-2); color: #66ff66; }
 
   /* Cards */
   .grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
@@ -49,19 +49,19 @@
   .card {
     display: flex; flex-direction: column; gap: 10px;
     padding: 0 0 14px;
-    background: var(--dbb-cream); color: #000;
-    border: 2px solid #000;
+    background: var(--dbb-cream); color: #e6e6e6;
+    border: 2px solid #333;
     box-shadow: 5px 5px 0 #000;
   }
   .card > * { margin-left: 14px; margin-right: 14px; }
-  .card.featured { box-shadow: 5px 5px 0 #0000ff; outline: 3px solid #00ffff; outline-offset: -1px; }
-  .card.template { background: #e6e6e6; border-style: dashed; }
+  .card.featured { box-shadow: 5px 5px 0 #003300; outline: 3px solid #00ff00; outline-offset: -1px; }
+  .card.template { background: #141414; border-style: dashed; border-color: #444; }
 
   .card-head {
     display: flex; gap: 12px; align-items: center;
     margin: 0; padding: 8px 12px;
     background: #000; color: #fff;
-    border-bottom: 2px solid #000;
+    border-bottom: 2px solid #333;
   }
   .icon {
     width: 44px; height: 44px; flex-shrink: 0;
@@ -72,19 +72,19 @@
   }
   .head-text { min-width: 0; flex: 1; }
   .name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .name { font-family: var(--font-block); font-size: var(--fs-1); font-weight: 700; color: #00ffff; }
+  .name { font-family: var(--font-block); font-size: var(--fs-1); font-weight: 700; color: #00ff00; }
   .version { padding: 0 6px; background: #0b2a0b; color: #66ff66; font-family: var(--font-readout); font-size: var(--fs-1); line-height: 1.2; border: 1px solid #001a00; }
   .badge { padding: 0 6px; font-family: var(--font-block); font-size: 12px; line-height: 1.6; border: 2px solid #000; transform: rotate(-3deg); }
-  .badge.feat { background: #ffff00; color: #000; }
-  .badge.tmpl { background: #cc0000; color: #ffff00; }
-  .tagline { margin-top: 2px; font-size: var(--fs-0); color: #b3ffff; }
+  .badge.feat { background: #00ff00; color: #000; }
+  .badge.tmpl { background: #cc0000; color: #00ff00; }
+  .tagline { margin-top: 2px; font-size: var(--fs-0); color: #ccffcc; }
 
   .desc { font-size: var(--fs-0); }
 
   .meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-  .pill { padding: 0 6px; background: #fff; color: #404040; font-family: var(--font-readout); font-size: var(--fs-1); line-height: 1.2; border: 1px solid #808080; }
-  .pill.cat { background: #000; color: #00ffff; border-color: #000; }
-  .updated { margin-left: auto; font-family: var(--font-readout); font-size: var(--fs-1); color: #5a2a00; }
+  .pill { padding: 0 6px; background: #0a0a0a; color: #aaa; font-family: var(--font-readout); font-size: var(--fs-1); line-height: 1.2; border: 1px solid #444; }
+  .pill.cat { background: #000; color: #00ff00; border-color: #000; }
+  .updated { margin-left: auto; font-family: var(--font-readout); font-size: var(--fs-1); color: #888888; }
 
   .dl-row { display: flex; gap: 10px; flex-wrap: wrap; }
   .dl-btn {
@@ -97,40 +97,40 @@
   }
   .dl-btn:hover { filter: brightness(1.08); }
   .dl-btn:active { border-color: var(--btn-lo) var(--btn-hi) var(--btn-hi) var(--btn-lo); box-shadow: none; transform: translate(3px, 3px); }
-  .dl-btn .sz { font-family: var(--font-readout); font-size: var(--fs-1); color: #004d4d; }
+  .dl-btn .sz { font-family: var(--font-readout); font-size: var(--fs-1); color: #003300; }
   .dl-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
 
   .links-row { display: flex; gap: 14px; flex-wrap: wrap; }
-  .ext-link { color: #0000cc; font-size: var(--fs-0); text-underline-offset: 3px; }
+  .ext-link { color: #00ff00; font-size: var(--fs-0); text-underline-offset: 3px; }
   .ext-link:hover { background: var(--dbb-gold); color: #000; }
 
   .cl-toggle {
     align-self: flex-start;
     display: inline-flex; align-items: center; gap: 6px;
     padding: 0; background: none; border: 0;
-    color: #0000cc; font-size: var(--fs-0); text-decoration: underline; text-underline-offset: 3px;
+    color: #00ff00; font-size: var(--fs-0); text-decoration: underline; text-underline-offset: 3px;
   }
   .cl-toggle .caret { display: inline-block; transition: transform .15s steps(2); }
   .cl-toggle[aria-expanded="true"] .caret { transform: rotate(90deg); }
 
-  .changelog { display: none; flex-direction: column; gap: 10px; padding-top: 10px; border-top: 3px double #000; }
+  .changelog { display: none; flex-direction: column; gap: 10px; padding-top: 10px; border-top: 3px double #444; }
   .changelog.open { display: flex; }
   .cl-ver { display: flex; align-items: baseline; gap: 10px; margin-bottom: 2px; }
-  .cl-ver .v { font-family: var(--font-block); font-weight: 700; font-size: var(--fs-0); color: #a8001a; }
-  .cl-ver .d { font-family: var(--font-readout); font-size: var(--fs-1); color: #5a2a00; }
+  .cl-ver .v { font-family: var(--font-block); font-weight: 700; font-size: var(--fs-0); color: #00ff00; }
+  .cl-ver .d { font-family: var(--font-readout); font-size: var(--fs-1); color: #888888; }
   .changelog ul { margin: 0; padding-left: 20px; }
   .changelog li { font-size: var(--fs-0); margin: 2px 0; }
 
-  .tmpl-note { padding: 6px 10px; background: #fff; font-family: var(--font-readout); font-size: var(--fs-1); line-height: 1.2; border: 2px dashed #808080; }
+  .tmpl-note { padding: 6px 10px; background: #0a0a0a; color: #aaa; font-family: var(--font-readout); font-size: var(--fs-1); line-height: 1.2; border: 2px dashed #444; }
 
-  .empty { padding: 40px 16px; text-align: center; background: #000; color: var(--box-soft); border: 2px dashed #007a7a; }
+  .empty { padding: 40px 16px; text-align: center; background: #000; color: var(--box-soft); border: 2px dashed #006600; }
   .empty .big { font-size: 34px; margin-bottom: 8px; }
   .empty p { margin: 0; }
 
   .tmpl-section { margin-top: 34px; }
   .tmpl-heading { margin-bottom: 14px; }
 
-  .loading { padding: 30px 4px; font-family: var(--font-readout); font-size: var(--fs-2); color: #66ffff; }
+  .loading { padding: 30px 4px; font-family: var(--font-readout); font-size: var(--fs-2); color: #66ff66; }
 </style>
 </head>
 <body class="theme-tools" data-dbb-nav="tools" data-dbb-current="/downloads.html">

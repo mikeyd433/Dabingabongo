@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <title>DaBingaBongo - Underground Music Streaming</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="theme-color" content="#160800">
+        <meta name="theme-color" content="#0a0a0a">
         <link rel="preload" href="/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="/fonts/silkscreen-700.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" href="/style.css">
@@ -191,7 +191,7 @@
                         let x = 0;
                         for (let i = 0; i < bufferLength; i++) {
                             const barHeight = dataArray[i] / 255 * height;
-                            const hue = 50 - i / bufferLength * 50;
+                            const hue = i / bufferLength * 120 + 120;
                             ctx.fillStyle = `hsl(${hue}, 100%, 50%)`;
                             ctx.fillRect(x, height - barHeight, barWidth, barHeight);
                             x += barWidth + 1;
@@ -199,7 +199,7 @@
                     } else if (type === 'wave') {
                         analyser.getByteTimeDomainData(dataArray);
                         ctx.lineWidth = 2;
-                        ctx.strokeStyle = '#ffcc00';
+                        ctx.strokeStyle = '#00ff00';
                         ctx.beginPath();
                         const sliceWidth = width / bufferLength;
                         let x = 0;
@@ -217,7 +217,7 @@
                         const radius = Math.min(width, height) / 4;
                         for (let i = 0; i < bufferLength; i++) {
                             const amplitude = dataArray[i] / 255;
-                            const hue = 20 + i / bufferLength * 170;
+                            const hue = i / bufferLength * 360;
                             ctx.beginPath();
                             const radians = (i / bufferLength) * Math.PI * 2;
                             const circleRadius = radius + amplitude * radius;

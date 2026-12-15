@@ -5,7 +5,7 @@
     <title>DaBingaBongo - IVR Audio Converter</title>
     <link rel="stylesheet" href="/style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#160800">
+    <meta name="theme-color" content="#0a0a0a">
     <style>
         .drop-zone {
             margin: 0 0 22px;
@@ -13,10 +13,10 @@
             text-align: center;
             background: #000;
             color: var(--box-ink);
-            border: 3px dashed #00ffff;
+            border: 3px dashed #00ff00;
             box-shadow: 4px 4px 0 #000;
         }
-        .drop-zone.drag-over { background: #002a2a; border-style: solid; border-color: #ff66ff; }
+        .drop-zone.drag-over { background: #0a2a0a; border-style: solid; border-color: #ff66ff; }
         .drop-zone p { margin: 0 0 10px; font-size: var(--fs-2); }
         .drop-zone .hint { font-size: var(--fs-0); color: var(--box-soft); margin-bottom: 16px; }
         #file-input { display: none; }
@@ -25,14 +25,14 @@
         .file-entry {
             display: flex; align-items: center; gap: 12px;
             margin-bottom: 10px; padding: 8px 12px;
-            background: var(--dbb-cream); color: #000;
-            border: 2px solid #000;
+            background: var(--dbb-cream); color: #e6e6e6;
+            border: 2px solid #333;
             box-shadow: 3px 3px 0 #000;
         }
         .file-entry .file-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .status { font-family: var(--font-readout); font-size: var(--fs-2); line-height: 1; white-space: nowrap; padding: 2px 6px; background: #000; }
         .status.pending    { color: #b3b3b3; }
-        .status.processing { color: #ffcc00; }
+        .status.processing { color: #00cc00; }
         .status.done       { color: #66ff66; }
         .status.error      { color: #ff6666; }
         .download-btn { padding: 3px 10px; border-width: 2px; box-shadow: 2px 2px 0 #000; }

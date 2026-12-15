@@ -17,15 +17,15 @@
 @font-face { font-family: "VT323"; src: url("/fonts/vt323.woff2") format("woff2"); font-display: swap; }
 
 :root {
-  --dbb-ink: #160800;
-  --dbb-ink-2: #2a1200;
-  --dbb-ink-3: #4a2306;
-  --dbb-gold: #ffcc00;
-  --dbb-gold-hi: #fff099;
-  --dbb-gold-lo: #996a00;
-  --dbb-orange: #cc5500;
-  --dbb-orange-hi: #ff8a1f;
-  --dbb-cream: #fff4d6;
+  --dbb-ink: #0a0a0a;
+  --dbb-ink-2: #121212;
+  --dbb-ink-3: #1e1e1e;
+  --dbb-gold: #00cc00;
+  --dbb-gold-hi: #99ff99;
+  --dbb-gold-lo: #005500;
+  --dbb-orange: #006600;
+  --dbb-orange-hi: #00ff00;
+  --dbb-cream: #1a1a1a;
   --dbb-black: #000;
   --dbb-white: #fff;
 
@@ -55,7 +55,7 @@
   --btn-ink: var(--dbb-black);
   --btn-hi: var(--dbb-gold-hi);
   --btn-lo: var(--dbb-gold-lo);
-  --focus: #ffff00;
+  --focus: #00ff00;
 
   /* Box tokens for panels inside a page; page themes override these. */
   --box-bg: #000;
@@ -185,7 +185,7 @@ h1, h2, h3, h4 { line-height: 1.15; }
   padding: 6px 8px;
   background: var(--dbb-ink-3);
   border-bottom: 2px solid var(--dbb-black);
-  box-shadow: inset 0 2px 0 #7a3d0c;
+  box-shadow: inset 0 2px 0 #333333;
 }
 
 .dbb-tool {
@@ -204,7 +204,7 @@ h1, h2, h3, h4 { line-height: 1.15; }
   border-color: var(--dbb-gold-hi) var(--dbb-gold-lo) var(--dbb-gold-lo) var(--dbb-gold-hi);
   box-shadow: 2px 2px 0 var(--dbb-black);
 }
-.dbb-tool:hover { background: #ffd83d; }
+.dbb-tool:hover { background: #33ff33; }
 .dbb-tool:active,
 .dbb-tool[aria-expanded="true"] {
   border-color: var(--dbb-gold-lo) var(--dbb-gold-hi) var(--dbb-gold-hi) var(--dbb-gold-lo);
@@ -276,19 +276,20 @@ h1, h2, h3, h4 { line-height: 1.15; }
   letter-spacing: 2px;
 }
 .dbb-nav-list { list-style: none; margin: 0; padding: 0; border: 2px solid var(--dbb-black); background: var(--dbb-cream); }
-.dbb-nav-list li + li { border-top: 1px dotted var(--dbb-ink-3); }
+.dbb-nav-list li + li { border-top: 1px dotted #333; }
 .dbb-nav-link {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 7px 8px;
-  color: #0000cc;
+  color: #00ff00;
   font-size: var(--fs-1);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.dbb-nav-link .dbb-icon { color: var(--dbb-ink-3); }
+.dbb-nav-link .dbb-icon { color: #00aa00; }
 .dbb-nav-link:hover { background: var(--dbb-gold); color: var(--dbb-black); }
+.dbb-nav-link:hover .dbb-icon { color: var(--dbb-black); }
 .dbb-nav-link[aria-current="page"] {
   background: var(--dbb-orange);
   color: var(--dbb-white);
@@ -330,7 +331,7 @@ h1, h2, h3, h4 { line-height: 1.15; }
 .dbb-viewport {
   min-width: 0;
   padding: 24px 20px 40px;
-  background-color: #0d0500;
+  background-color: #050505;
   background-image: url("/images/ui/tile-gutter.svg");
   background-size: 16px 16px;
 }
@@ -364,9 +365,9 @@ h1, h2, h3, h4 { line-height: 1.15; }
 }
 .dbb-status-text, .dbb-status-zone {
   padding: 0 8px;
-  color: var(--dbb-cream);
+  color: #b3b3b3;
   border: 1px solid;
-  border-color: var(--dbb-black) #7a3d0c #7a3d0c var(--dbb-black);
+  border-color: var(--dbb-black) #333333 #333333 var(--dbb-black);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -424,7 +425,7 @@ h1, h2, h3, h4 { line-height: 1.15; }
   line-height: 1.05;
   text-transform: uppercase;
   text-align: center;
-  color: var(--wa-fill, #ffff00);
+  color: var(--wa-fill, #00ff00);
   transform: skew(-8deg) rotate(-1.5deg);
   filter: drop-shadow(3px 3px 0 var(--wa-shadow-1, #ff0000)) drop-shadow(3px 3px 0 var(--wa-shadow-2, #000));
 }
@@ -553,51 +554,51 @@ audio { display: block; width: 100%; }
 
 /* Home: royal blue and yellow */
 .theme-home {
-  --page-bg: #1034c4 url("/images/ui/tile-home.svg");
+  --page-bg: #101010 url("/images/ui/tile-home.svg");
   --page-tile: 24px 24px;
-  --page-ink: #ffff00;
-  --page-ink-soft: #ffff99;
-  --btn-face: #ffff00;
+  --page-ink: #00ff00;
+  --page-ink-soft: #99ff99;
+  --btn-face: #00ff00;
   --btn-ink: #000;
-  --btn-hi: #ffffaa;
-  --btn-lo: #8a8a00;
+  --btn-hi: #99ff99;
+  --btn-lo: #005500;
   --focus: #ffffff;
-  --wa-fill: #ffff00;
-  --wa-bands: linear-gradient(180deg, #ffff00 0 52%, #ffaa00 52% 100%);
-  --wa-shadow-1: #ff0000;
+  --wa-fill: #00ff00;
+  --wa-bands: linear-gradient(180deg, #00ff00 0 52%, #00aa00 52% 100%);
+  --wa-shadow-1: #005500;
   --wa-shadow-2: #000;
-  --rule-dark: #000044;
-  --rule-light: #6d8cff;
-  --box-bg: #000066;
+  --rule-dark: #000000;
+  --rule-light: #006600;
+  --box-bg: #1e1e1e;
   --box-ink: #fff;
-  --box-soft: #99ffff;
-  --box-accent: #ffff00;
+  --box-soft: #888888;
+  --box-accent: #00ff00;
 }
 
 /* Tools: dark tile, cyan (downloads, converter, adventure audio) */
 .theme-tools {
   --page-bg: #0c1014 url("/images/ui/tile-music.svg");
   --page-tile: 16px 16px;
-  --page-ink: #e6ffff;
-  --page-ink-soft: #66ffff;
-  --btn-face: #00ffff;
+  --page-ink: #e6e6e6;
+  --page-ink-soft: #66ff66;
+  --btn-face: #00ff00;
   --btn-ink: #000;
-  --btn-hi: #ccffff;
-  --btn-lo: #007a7a;
+  --btn-hi: #99ff99;
+  --btn-lo: #006600;
   --focus: #ff66ff;
-  --wa-fill: #00ffff;
-  --wa-bands: linear-gradient(180deg, #ccffff 0 34%, #00ffff 34% 68%, #00b3b3 68% 100%);
-  --wa-shadow-1: #0000ff;
+  --wa-fill: #00ff00;
+  --wa-bands: linear-gradient(180deg, #99ff99 0 34%, #00ff00 34% 68%, #008800 68% 100%);
+  --wa-shadow-1: #003300;
   --wa-shadow-2: #000;
   --rule-dark: #000;
-  --rule-light: #00b3b3;
+  --rule-light: #008800;
   --box-bg: #000;
-  --box-ink: #e6ffff;
-  --box-soft: #8fb3b3;
-  --box-accent: #00ffff;
-  --box-border: #007a7a;
-  --section-ink: #00ffff;
-  --section-shadow: #0000ff;
+  --box-ink: #e6e6e6;
+  --box-soft: #888888;
+  --box-accent: #00ff00;
+  --box-border: #006600;
+  --section-ink: #00ff00;
+  --section-shadow: #003300;
 }
 
 /* Login: static noise behind a grey window */
@@ -606,7 +607,7 @@ audio { display: block; width: 100%; }
   --page-tile: 64px 64px;
   --page-ink: #fff;
   --dbb-page-w: 560px;
-  --focus: #ffff00;
+  --focus: #00ff00;
 }
 
 /* Shared tool-page bits */
@@ -622,10 +623,10 @@ audio { display: block; width: 100%; }
   margin: 0 0 18px;
   padding: 6px 10px;
   background: #000;
-  color: var(--box-ink, #b3ffff);
-  border-left: 6px solid var(--box-accent, #00ffff);
+  color: var(--box-ink, #ccffcc);
+  border-left: 6px solid var(--box-accent, #00ff00);
 }
-.dbb-hint strong { color: var(--box-accent, #00ffff); }
+.dbb-hint strong { color: var(--box-accent, #00ff00); }
 .dbb-hint code {
   font-family: var(--font-readout);
   font-size: var(--fs-1);
@@ -659,7 +660,7 @@ audio { display: block; width: 100%; }
   font-family: var(--font-arcade);
   font-size: 12px;
   line-height: 1.8;
-  color: #ff9999;
+  color: #66cc66;
   text-shadow: 2px 2px 0 #000;
 }
 
@@ -668,11 +669,11 @@ audio { display: block; width: 100%; }
   margin: 0 0 20px;
   padding: 4px 0;
   background: #000;
-  color: #ffff00;
+  color: #00ff00;
   font-family: var(--font-readout);
   font-size: var(--fs-2);
   border: 2px solid #000;
-  outline: 2px solid #ffff00;
+  outline: 2px solid #00ff00;
   outline-offset: -5px;
 }
 
@@ -749,15 +750,15 @@ audio { display: block; width: 100%; }
 #loading-message, .no-results {
   padding: 16px;
   text-align: center;
-  background: #000066;
-  color: #99ffff;
+  background: #1e1e1e;
+  color: #888888;
   border: 2px solid #000;
 }
 
 .album-section {
   margin: 0 0 22px;
   padding: 14px 16px;
-  background: #000066;
+  background: #1e1e1e;
   color: #fff;
   border: 2px solid #000;
   box-shadow: 4px 4px 0 #000;
@@ -771,11 +772,11 @@ audio { display: block; width: 100%; }
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: var(--fs-4);
-  color: #ffff00;
+  color: #00ff00;
   text-shadow: 2px 2px 0 #000;
 }
-.album-meta { font-size: var(--fs-0); color: #99ffff; }
-.misc-section .album-title { color: #ffaa00; }
+.album-meta { font-size: var(--fs-0); color: #888888; }
+.misc-section .album-title { color: #00aa00; }
 
 .album-streaming { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .streaming-link {
@@ -802,22 +803,22 @@ audio { display: block; width: 100%; }
   align-items: center;
   gap: 10px;
   padding: 5px 8px;
-  color: #000;
+  color: #e6e6e6;
   font-size: var(--fs-1);
 }
-.song-item + .song-item { border-top: 1px dotted var(--dbb-ink-3); }
-.song-item:hover { background: #ffff99; }
+.song-item + .song-item { border-top: 1px dotted #333; }
+.song-item:hover { background: #2a2a2a; }
 .song-item.now-playing { background: var(--dbb-orange); color: #fff; }
-.song-item.now-playing .track-num, .song-item.now-playing .track-duration, .song-item.now-playing .feat-text { color: #ffe0b3; }
+.song-item.now-playing .track-num, .song-item.now-playing .track-duration, .song-item.now-playing .feat-text { color: #ccffcc; }
 .song-name { flex: 1; min-width: 0; }
-.track-num { min-width: 22px; text-align: right; color: #5a2a00; font-family: var(--font-readout); font-size: var(--fs-2); line-height: 1; }
-.track-duration { margin-left: auto; color: #5a2a00; font-family: var(--font-readout); font-size: var(--fs-2); line-height: 1; }
-.feat-text { color: #5a2a00; font-size: var(--fs-0); }
+.track-num { min-width: 22px; text-align: right; color: #888888; font-family: var(--font-readout); font-size: var(--fs-2); line-height: 1; }
+.track-duration { margin-left: auto; color: #888888; font-family: var(--font-readout); font-size: var(--fs-2); line-height: 1; }
+.feat-text { color: #888888; font-size: var(--fs-0); }
 .explicit-badge {
   display: inline-block;
   margin-left: 6px;
   padding: 0 4px;
-  background: #000;
+  background: #444;
   color: #fff;
   font-family: var(--font-block);
   font-size: 12px;
@@ -836,11 +837,11 @@ audio { display: block; width: 100%; }
   box-shadow: 2px 2px 0 #000;
 }
 .play-btn:active { box-shadow: none; transform: translate(2px, 2px); border-color: var(--dbb-gold-lo) var(--dbb-gold-hi) var(--dbb-gold-hi) var(--dbb-gold-lo); }
-.song-unavailable { color: #7a6a55; }
+.song-unavailable { color: #555; }
 .song-unavailable:hover { background: transparent; }
 .coming-soon-icon { width: 34px; flex: none; text-align: center; font-size: var(--fs-0); }
 
-#search-results-view .song-item { background: var(--dbb-cream); border: 2px solid #000; margin-bottom: 6px; box-shadow: 3px 3px 0 #000; }
+#search-results-view .song-item { background: var(--dbb-cream); border: 2px solid #333; margin-bottom: 6px; box-shadow: 3px 3px 0 #000; }
 #search-results-view .song-item.now-playing { background: var(--dbb-orange); }
 
 /* Keyboard shortcuts + confidential */
